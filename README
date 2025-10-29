@@ -1,0 +1,100 @@
+## Ejecución de Tests
+
+### Ejecutar **todos** los tests
+
+```bash
+npm run test
+```
+
+---
+
+### Ejecutar tests individuales
+
+#### Modulo 1 Registro de Usuarios
+
+```bash
+# 1
+
+
+npx playwright test tests/RegistroUsuario/cp01-registro-exitoso.spec.ts --headed
+
+
+# 2
+
+npx playwright test tests/RegistroUsuario/cp02-registro-duplicado.spec.ts --project=chromium --headed ✅
+
+# 3
+
+
+npx playwright test tests/RegistroUsuario/cp03-boton-register-deshabilitado.spec.ts --headed
+
+
+# 4
+
+npx playwright test tests/RegistroUsuario/cp04-contrasenas-no-coinciden.spec.ts --project=chromium --headed ✅
+
+# 5
+
+
+npx playwright test tests/RegistroUsuario/cp05-prohibicion-numeros.spec.ts --headed
+
+
+# 6
+
+npx playwright test tests/RegistroUsuario/cp06-requisitos-contrasena.spec.ts --project=chromium --headed ✅
+
+```
+
+#### Modulo 2 Actualizar Perfil
+
+```bash
+# 1
+
+
+npx playwright test tests/ActualizarPerfil/cp01-actualizar-informacion-basica.spec.ts --headed
+
+
+# 2
+npx playwright test tests/ActualizarPerfil/cp02-no-permitir-numeros.spec.ts --headed
+
+#3
+npx playwright test tests/ActualizarPerfil/cp03-validacion-campo-age.spec.ts --headed
+
+#4
+npx playwright test tests/ActualizarPerfil/cp04-campo-address-limite.spec.ts --headed
+
+#5
+npx playwright test tests/ActualizarPerfil/cp05-address-solo-numeros-especiales.spec.ts --headed
+
+#6
+npx playwright test tests/ActualizarPerfil/cp06-campos-first-last-name-vacios.spec.ts --headed
+
+#7
+npx playwright test tests/ActualizarPerfil/cp07-cambiar-contrasena-logout-login.spec.ts --headed
+```
+
+#### Comandos Tercer Modulo ejecutando las pruebas en un unico navegador
+
+```bash
+#6
+npx playwright test tests/votar/comentario-noname.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/comprobar-voteup.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/comprobar-longtext.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/comprobar-unicVote.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/votar-car.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/votar-withoutLogin.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/expandir-imagen-carro.spec.ts --project=chromium --headed
+#
+npx playwright test tests/votar/limite-paginacion.spec.ts --project=chromium --headed
+npx playwright test tests/votar/limite-inferior-paginacion.spec.ts --project=chromium --headed
+npx playwright test tests/ActualizarPerfil/editar-perfil.spec.ts --project=chromium --headed
+
+```
+
+---
